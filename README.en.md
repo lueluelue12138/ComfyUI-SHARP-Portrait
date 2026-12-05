@@ -69,6 +69,8 @@ python -m pip install -r custom_nodes/ComfyUI-SHARP-Portrait/requirements.txt
 
 Use the ComfyUI Python executable. Move an older portrait_sharp_repair installation outside custom_nodes to avoid duplicate node IDs.
 
+If PortraitSharp nodes all appear missing after a ComfyUI update, update this pack and restart ComfyUI. Version 0.1.4 supports the camera helper relocation in ComfyUI 0.46.3 and retains the previous import path for older versions.
+
 Install [Apple SHARP](https://github.com/apple-aiml-research/ml-sharp) in a separate CUDA environment, or reuse [sharp-gui](https://github.com/lueluelue12138/sharp-gui). Set the environment variable PORTRAIT_SHARP_PYTHON to its Python executable, then fully restart the launcher. If sharp is installed in ComfyUI's environment, the current executable can be used automatically.
 
 Download exact model filenames from the [model table](README.md#模型). View synthesis needs the SHARP checkpoint, Qwen Turbo diffusion model, vision text encoder, VAE and Splat Repair human LoRA. Detail workflows additionally reference the Goohai consistency LoRA, obtained through its author's channels.

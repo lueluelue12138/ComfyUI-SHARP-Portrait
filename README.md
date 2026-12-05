@@ -90,6 +90,8 @@ python -m pip install -r custom_nodes/ComfyUI-SHARP-Portrait/requirements.txt
 
 若已有旧版 portrait_sharp_repair，将旧包移出 custom_nodes，同一套节点 ID 只加载一次。
 
+如果更新 ComfyUI 后 PortraitSharp 节点同时显示缺失，请更新本节点包并重启 ComfyUI。v0.1.4 已适配 ComfyUI 0.46.3 中相机辅助函数的位置变化，同时保留旧版路径兼容。
+
 ### SHARP 环境
 
 SHARP 在独立子进程里建模，完成后退出并释放其显存。已有 [sharp-gui](https://github.com/lueluelue12138/sharp-gui) 环境可以复用其 venv，或按 [Apple SHARP 安装说明](https://github.com/apple-aiml-research/ml-sharp#readme) 创建独立 CUDA 环境。

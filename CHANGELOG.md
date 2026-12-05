@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.4
+
+- Fix the entire node pack failing to load after updating ComfyUI to 0.46.3. Camera helpers now load from nodes_camera, with a fallback to their previous nodes_gaussian_splat location for older ComfyUI versions.
+- Keep nested dependency import failures visible instead of masking them as a camera compatibility fallback.
+
 ## 0.1.3
 
 - Add a separate mask detail workflow with optional camera repair prompt optimization based on SHARP GUI.

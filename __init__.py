@@ -16,7 +16,15 @@ from PIL import Image
 import comfy.model_management as memory
 import comfy.utils
 from comfy_api.latest import ComfyExtension, io
-from comfy_extras.nodes_gaussian_splat import File3DToSplat, _lookat_camera_info, _mat_to_quat, _quat_camera_info
+from comfy_extras.nodes_gaussian_splat import File3DToSplat
+
+# ComfyUI moved the camera helpers out of nodes_gaussian_splat in newer releases.
+try:
+    from comfy_extras.nodes_camera import _lookat_camera_info, _mat_to_quat, _quat_camera_info
+except ModuleNotFoundError as error:
+    if error.name != "comfy_extras.nodes_camera":
+        raise
+    from comfy_extras.nodes_gaussian_splat import _lookat_camera_info, _mat_to_quat, _quat_camera_info
 from comfy_execution.graph_utils import ExecutionBlocker
 import folder_paths
 
